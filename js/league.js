@@ -1,20 +1,20 @@
 // League (dynasty) lifecycle: creating the league, saving results,
 // simulating, adding teams and conferences, and rolling into new seasons.
 
-import { START_YEAR, CONFERENCES, COACHES, seedTeams, makeTeam, fillSite } from './data.js?v=20261128132322';
-import { generateSchedule, blankGame, DAY_ORDER, DEFAULT_REG_WEEKS, confWeeksFor, confRounds, confSeriesCounts } from './schedule.js?v=20261128132322';
-import { simulateGame, estimateHitsErrors } from './sim.js?v=20261128132322';
-import { generatePoll, releaseDuePolls } from './polls.js?v=20261128132322';
-import { replayRatings, ensureBase } from './ratings.js?v=20261128132322';
-import { progress, lockField, postWeeks, allEvents, regWeeksOf, DEFAULT_NCAA, pickConfHosts, postseasonFinish, citySiteNames, wsTeams } from './postseason.js?v=20261128132322';
-import { isFinal, records, INDEPENDENT } from './standings.js?v=20261128132322';
-import { rng, normal, clamp, hashStr } from './util.js?v=20261128132322';
+import { START_YEAR, CONFERENCES, COACHES, seedTeams, makeTeam, fillSite } from './data.js?v=20261128133246';
+import { generateSchedule, blankGame, DAY_ORDER, DEFAULT_REG_WEEKS, confWeeksFor, confRounds, confSeriesCounts } from './schedule.js?v=20261128133246';
+import { simulateGame, estimateHitsErrors } from './sim.js?v=20261128133246';
+import { generatePoll, releaseDuePolls } from './polls.js?v=20261128133246';
+import { replayRatings, ensureBase } from './ratings.js?v=20261128133246';
+import { progress, lockField, postWeeks, allEvents, regWeeksOf, DEFAULT_NCAA, pickConfHosts, postseasonFinish, citySiteNames, wsTeams } from './postseason.js?v=20261128133246';
+import { isFinal, records, INDEPENDENT, NPI_DIALS } from './standings.js?v=20261128133246';
+import { rng, normal, clamp, hashStr } from './util.js?v=20261128133246';
 
 export const SCHEMA_VERSION = 4;
 
 export function defaultSettings() {
   return {
-    volatility: 1, runRule: true, tiebreaker: true, confTourney: {}, confFormat: {}, mcwsName: "National Championships", mcwsVenue: 'Devon Park', mcwsCity: 'Oklahoma City, Oklahoma', development: 'normal', form: 'normal',
+    volatility: 1, runRule: true, tiebreaker: true, confTourney: {}, confFormat: {}, index: 'npi', committee: 'tiers', npi: { ...NPI_DIALS }, mcwsName: "National Championships", mcwsVenue: 'Devon Park', mcwsCity: 'Oklahoma City, Oklahoma', development: 'normal', form: 'normal',
     regWeeks: DEFAULT_REG_WEEKS, midweek: 'mixed', midweekFreq: 'half', tourneyWeeks: 3, midweekStart: 4, midweekSkipLast: true, ncaa: { ...DEFAULT_NCAA },
   };
 }
