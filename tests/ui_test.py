@@ -256,6 +256,14 @@ try:
         assert pg.locator(".team-pipeline h2", has_text="Roster pipeline").count() == 1, "pipeline card"
         assert "2031 class" in pg.locator(".team-pipeline").inner_text()
         pg.screenshot(path=f"{OUT}/16c-team-2031.png", full_page=True)
+        # Trophy case: the 2030 champion has a national-title badge in its header and on Program history
+        champ = pg.evaluate("(async () => { const m = await import('./js/store.js'); const L = await m.loadLeague(); return L.seasons[2030].post.champion; })()")
+        pg.goto(url + "#/team/" + champ); pg.wait_for_selector(".team-hero")
+        assert pg.locator(".team-hero .hero-trophies .plate").count() >= 1, "national-title badge in the team header"
+        pg.click("[data-ttab='history']"); pg.wait_for_selector(".trophy-case")
+        assert pg.locator(".trophy-case .trophy-row").first.locator(".plate").count() >= 1, "2030 national title in the trophy case"
+        pg.screenshot(path=f"{OUT}/16d-trophy-case.png", full_page=True)
+        pg.goto(url + "#/team/UCLA"); pg.wait_for_selector(".team-hero")
         pg.click("[data-ttab=history]"); pg.wait_for_timeout(250)
         pg.screenshot(path=f"{OUT}/16c2-team-history.png", full_page=True)
         pg.click("[data-ttab=season]"); pg.wait_for_timeout(150)
